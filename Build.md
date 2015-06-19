@@ -101,6 +101,9 @@ find_package( clSPARSE REQUIRED CONFIG )
 ```
 to search for and set up clSPARSE as a dependency of the samples.  
 
+## Build the SuperBuild only once
+After having built the SuperBuild the first time, there is no reason to repeatedly build it.  All the dependencies are compiled, and the SuperBuild is designed not to change the dependencies very often.  Instead, close down whatever build environment is used (Visual Studio, Xcode or just `cd` for makefiles), and look inside the sub-directory generated for the clSPARSE project called `clSPARSE-build`.  This sub-directory has a build enviornment that is specific to building only clSPARSE.  If a Visual Studio or an Xcode project is found, the project can be opened and only files that make up clSPARSE are present and neatly categorized.  In a makefile type build environment, typing `make clean` will only clean the build environment used to build clSPARSE, and not touch or modify the pre-compiled dependencies in any way.  This is the recommended and easiest way to build when iterating through code changes developing clSPARSE.
+
 ### Changing cmake variables in clSPARSE
 By nature of the SuperBuild, the options the user sees by default in the cmake-gui are those that are inherent of the SuperBuild itself.  How does one go about changing CMake values in the clSPARSE library?
 You can use the cmake-gui tool to look at the library configuration information; just point the tool's binary directory to the libraries build directory through the text box:
@@ -122,5 +125,21 @@ Launching `ccmake` with that command will start the configuration process using 
 
 Use the cursor to hop around the various options presented and customize their values from their default states.  Otherwise, the experience is mostly the same as what is desribed for the `cmake-gui` tool above.
 
+### Debug vs Release builds
+**NOTE**: When using command line based builds, the build environment is set to only build one flavor of _build type_, 'Release' or 'Debug'.  This is different than IDE type  build environments, where the user picks 'Release' or 'Debug' builds through an IDE option.  You can see in the screenshot above that Cmake defaults  _CMAKE_BUILD_TYPE_ to 'Release' style builds, which would be the most appropriate choice for non developers.  If a developer wishes to step around in the library with a debugger, change the _CMAKE_BUILD_TYPE_ to 'Debug' before configuring.  If it is desirable to have both 'release' and 'debug' builds, configure the project into two separate binary directories for command line based builds, such as with:
+<pre>
+.
+├───bin
+│   ├───deps
+│   │   ├───debug
+│   │   └───release
+│   └───develop
+│       └───make
+│           ├───debug
+│           └───release
+└───clSPARSE
+    ├───cmake
+    └───src
+</pre>
 
 <a name="opencl-sdk">1</a>: OpenCL SDK's are usually distributed as a binary installation package that make them hard to install in an automated fashion.  
