@@ -1,3 +1,4 @@
+### SpM dV Improved Precision mode Accuracy
 For a while now, we've been mulling over how to validate results in test-blas2. Ideally, we would be able to compare the results of a GPU-based SpM-dV calculation against a known-good CPU implementation. However, we're using floating point and [comparing floating point values is hard](https://randomascii.wordpress.com/2012/02/25/comparing-floating-point-numbers-2012-edition/).
 
 This comes from two problems (which are related):
