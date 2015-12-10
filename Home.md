@@ -12,7 +12,10 @@ This repository follows the [git flow](http://nvie.com/posts/a-successful-git-br
 ## Additional pages
 ### Infrastructure documents
 * [clSPARSE Build Infrastructure](wiki/Build)
-* [clSPARSE performance graphs](wiki/Perf)
+* [clSPARSE performance graphs](wiki/Beta2_Perf)
+* [clSPARSE directory layout](wiki/Layout)
+* [clSPARSE testing](wiki/Testing)
+* [clSPARSE compensated summation with SpM-dV](wiki/Precision)
 
 ### Contributing code
 * [Contributing guidelines for pull requests]( https://github.com/clMathLibraries/clSPARSE/CONTRIBUTING.md )
