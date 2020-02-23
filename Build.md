@@ -30,7 +30,7 @@ The cmake code for the SuperBuild is located in the root directory of the clSPAR
 
 
 ### Out of source builds
-CMake is a tool that takes encourages out-of-source builds.  What this means is that build artifacts are written to a destination separate from the source.  CMake can also be in an in-source manner, but this is actively discouraged.  For one, it makes working with source controls a bit more difficult because of artifacts that are generated inside of the repository, and second it is nice to be able to do an equivalent of 'make clean' by deleting the build directory.
+CMake is a tool that encourages out-of-source builds.  What this means is that build artifacts are written to a destination separate from the source. CMake can also build in an in-source manner, but this is actively discouraged.  For one, it makes working with source controls a bit more difficult because of artifacts that are generated inside of the repository, and second it is nice to be able to do an equivalent of 'make clean' by deleting the build directory.
 
 The superbuild takes care of building and installing all dependencies except for the OpenCL SDK<sup>[1](#opencl-sdk)</sup>.  That has to be installed by the user prior to configuring the project with cmake.  However, cmake should automatically find OpenCL and configure itself properly to link to it.
 
