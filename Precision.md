@@ -40,7 +40,7 @@ While this replaces all of the additions in SpM-dV with many more FLOPs, the ove
 
 ![image](https://cloud.githubusercontent.com/assets/12378225/9264976/3dbdaee0-41f2-11e5-8ae0-3620b2896216.png)
 
-(Note that the above graphic is *not* a comparison between the relative performance of the two cards. '1' in each bar is the performance in that category with traditional summation.)
+> Note that the above graphic is *not* a comparison between the relative performance of the two cards. '1' in each bar is the performance in that category with traditional summation.
 
 Note that we do not perform a fully compensated dot product, as described in the Yamanaka, Ogita, Rump, and Oishi paper. Performing an error-free transformation on the products in our SpM-dV is not extremely computationally intensive, but carrying around the extra error values from the multiplications is burdensome in csrmv_adaptive. We've seen that the majority of error in our calculations comes from summation, so we deemed that good enough. Nonetheless, this means that we can't fully guarantee a 0 ULP accuracy compared to 2x precision calculations, because the error due to multiplies may compound.
 
